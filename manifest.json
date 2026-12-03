@@ -1,16 +1,22 @@
 {
-  "name": "Wrenchbook",
-  "short_name": "Wrenchbook",
+  "name": "Redline Vault",
+  "short_name": "Redline Vault",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#090a0c",
   "theme_color": "#090a0c",
   "icons": [
     {
-      "src": "./wrenchbook-icon.png?v=1",
+      "src": "./redline-vault-icon.png?v=1",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./redline-vault-maskable.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
