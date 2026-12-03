@@ -38,6 +38,20 @@ begin
   delete from public.garages where id=p_garage and owner_id=(select auth.uid());
   if not found then raise exception 'Only the garage owner can delete this garage'; end if;
 end $$;
+create or replace function public.wrenchbook_remove_garage_member(p_garage uuid,p_member uuid) returns text language plpgsql security definer set search_path='' as $$
+declare current_owner uuid; new_code text;
+begin
+  select g.owner_id into current_owner from public.garages g where g.id=p_garage for update;
+  if (select auth.uid()) is null or current_owner is distinct from (select auth.uid()) then raise exception 'Only the garage owner can remove members'; end if;
+  if p_member is null or p_member=current_owner then raise exception 'The garage owner cannot be removed'; end if;
+  delete from public.garage_members where garage_id=p_garage and user_id=p_member;
+  if not found then raise exception 'This person is no longer a member'; end if;
+  new_code:='JP-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,12));
+  update public.garages set join_code=new_code where id=p_garage;
+  return new_code;
+end $$;
+revoke all on function public.wrenchbook_remove_garage_member(uuid,uuid) from public,anon;
+grant execute on function public.wrenchbook_remove_garage_member(uuid,uuid) to authenticated;
 create or replace function public.wrenchbook_delete_my_account() returns void language plpgsql security definer set search_path='' as $$
 declare caller uuid:=(select auth.uid()); signed_in timestamptz;
 begin
