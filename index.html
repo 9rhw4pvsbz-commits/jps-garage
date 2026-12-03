@@ -694,4 +694,19 @@ window.printVehicleInfo=id=>{
  report.querySelector('#reportPrint').onclick=()=>{try{if(typeof window.print==='function')window.print();else report.querySelector('#reportHelp').scrollIntoView({behavior:'smooth',block:'center'})}catch(error){report.querySelector('#reportHelp').scrollIntoView({behavior:'smooth',block:'center'})}};
  report.querySelector('#reportBack').focus();
 };
+</script>
+<style>
+/* Consistent spacing, contrast and touch targets across the garage. */
+body>header{gap:12px;padding-top:12px;padding-bottom:12px;border-bottom-width:2px}
+body>header .brand{min-width:0;gap:10px}body>header .brand h1{font-size:clamp(18px,2vw,22px);line-height:1.15}body>header .brand .muted{font-size:12px;margin-top:3px}body>header .mark{flex:none}
+#app{padding-top:10px}.garage-search-wrap{margin-bottom:8px}.garage-search-wrap input{min-height:48px;padding:12px 15px;background:rgba(17,19,23,.91);border-color:#50545b}.garage-search-wrap input::placeholder{color:#bbc0c7}
+.garage-quick-actions{gap:8px;margin-bottom:20px}.garage-quick-actions button{min-height:48px;border-radius:9px}.garage-home>.section-title{margin:4px 0 10px;align-items:baseline}.garage-home>.section-title h2{margin:0}.clean-vehicle-grid{gap:16px}.clean-vehicle-grid .vehicle{border-radius:12px}.clean-vehicle-grid .vehicle-body{padding:16px}.clean-vehicle-grid .vehicle-title{font-size:18px;line-height:1.3}.clean-vehicle-grid .miles{font-size:14px}.clean-card-footer{line-height:1.4}.clean-vehicle-grid .vehicle:focus-visible{outline:3px solid #ff8590;outline-offset:3px}
+.vehicle-section-nav{gap:8px;margin-bottom:4px;padding:4px 1px 12px;scrollbar-width:thin;scrollbar-color:#b54350 #292d33;-webkit-overflow-scrolling:touch}.vehicle-section-nav button{min-height:44px;padding:10px 15px;border-radius:9px;font-size:14px;white-space:nowrap}.vehicle-section-nav button.active{background:#a91d2d;border-color:#df5866}.clean-dashboard{gap:16px}.vehicle-tab-content .card{border-radius:12px;padding:20px;margin-bottom:16px}.vehicle-tab-content .section-title h2{margin-bottom:0}.vehicle-tab-content label{font-size:14px;line-height:1.3}.vehicle-tab-content input,.vehicle-tab-content select,.vehicle-tab-content textarea{font-size:16px;min-height:44px}.vehicle-tab-content button:focus-visible,.menu-sheet button:focus-visible,.garage-quick-actions button:focus-visible{outline:3px solid #ff9ba5;outline-offset:2px}
+.menu-sheet{padding:22px 18px calc(22px + env(safe-area-inset-bottom));background:#111317}.menu-sheet .menu-list{gap:7px}.menu-sheet .menu-group-label{margin:14px 4px 2px;color:#c1c5cc}.menu-sheet .menu-list>button:not([hidden]),.menu-sheet .settings-panel button{min-height:46px;border-radius:8px}.menu-sheet .settings-panel{padding:12px;border-radius:10px}
+@media(max-width:680px){body>header{padding:11px 13px}body>header .brand .muted{display:none}body>header .header-actions{flex:none}#app{padding:8px 13px 40px}.garage-search-wrap{margin:0 13px 8px}.garage-quick-actions{margin-bottom:18px}.garage-quick-actions button{font-size:14px}.clean-vehicle-grid{gap:12px}.vehicle-tab-content .card{padding:16px}.vehicle-section-nav{margin-left:0;margin-right:0}.menu-sheet{width:min(360px,100%)}}
+</style><script>
+/* Keep vehicle cards easy to open with a keyboard, too. */
+const cleanGarageLayout=garage;
+garage=()=>{cleanGarageLayout();app.querySelectorAll('.garage-grid .vehicle').forEach(card=>{card.tabIndex=0;card.setAttribute('role','button');const name=card.querySelector('.vehicle-title')?.textContent||'vehicle';card.setAttribute('aria-label','Open '+name);card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click()}})});const search=document.getElementById('garageSearch');if(search)search.placeholder='Search vehicles, service, parts or invoices'};window.garage=garage;
+if(!selected&&document.querySelector('.garage-home'))garage();
 </script></body></html>
