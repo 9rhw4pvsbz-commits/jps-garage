@@ -1,13 +1,13 @@
 {
-  "name": "JP'S Garage",
-  "short_name": "JP'S Garage",
+  "name": "Wrenchbook",
+  "short_name": "Wrenchbook",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#090a0c",
   "theme_color": "#090a0c",
   "icons": [
     {
-      "src": "https://9rhw4pvsbz-commits.github.io/jps-garage/garage-icon.png?v=2",
+      "src": "./wrenchbook-icon.png?v=1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
