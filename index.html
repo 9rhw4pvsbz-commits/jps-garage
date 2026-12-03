@@ -194,7 +194,7 @@ const rows=garages.map(g=>{const personal=String(g.join_code||'').startsWith('PR
   document.getElementById('familyJoinForm').onsubmit=async event=>{event.preventDefault();const message=document.getElementById('familyJoinMessage'),code=new FormData(event.currentTarget).get('code').trim().toUpperCase();message.textContent='Joining garage…';const result=await db.rpc('join_family_garage',{code});if(result.error){message.textContent='Could not join: '+result.error.message;return}message.textContent='Joined!';await menuFamily()};
 };
 window.createGarageFromPage=async kind=>{
-  const personal=kind==='personal',entered=prompt('What would you like to name this garage?',personal?'My Personal Garage':'My Family Garage');if(entered===null)return;const name=entered.trim();if(!name){alert('Please enter a garage name.');return}const code=(personal?'PRIVATE-':'JP-')+Math.random().toString(36).slice(2,8).toUpperCase();
+  const personal=kind==='personal',entered=prompt('What would you like to name this garage?',personal?'My Personal Garage':'My Family Garage');if(entered===null)return;const name=entered.trim();if(!name){alert('Please enter a garage name.');return}const code=(personal?'PRIVATE-':'JP-')+crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase();
   const result=await db.from('garages').insert({owner_id:user.id,name,join_code:code,data:{cars:[],records:[]}}).select().single();
   if(result.error){alert('Could not create garage: '+result.error.message);return}
   await db.from('garage_members').insert({garage_id:result.data.id,user_id:user.id,role:'owner'});
