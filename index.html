@@ -900,4 +900,9 @@ openCar=id=>{maintenancePickerVehicleBase(id);const serviceForm=document.getElem
 <style>body.viewing-vehicle #activeGarageName{display:none!important}</style><script>
 /* The garage name stays off individual vehicle pages. */
 (()=>{const main=document.getElementById('app');if(!main)return;const update=()=>document.body.classList.toggle('viewing-vehicle',!!main.querySelector('.clean-dashboard'));new MutationObserver(update).observe(main,{childList:true,subtree:true});update()})();
-</script></body></html>
+</script>
+<style>
+/* Give the home search its own breathing room below the header. */
+.garage-search-wrap:not([hidden]){margin-top:18px}
+@media(max-width:680px){.garage-search-wrap:not([hidden]){margin-top:16px}}
+</style></body></html>
