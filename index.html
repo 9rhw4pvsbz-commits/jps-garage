@@ -910,4 +910,23 @@ openCar=id=>{maintenancePickerVehicleBase(id);const serviceForm=document.getElem
 /* Fuel type is saved with each vehicle and shown with its other specs. */
 const fuelTypeVehicleForm=form;
 form=(car={})=>{const output=fuelTypeVehicleForm(car),field='<label>Fuel type<input name="fuelType" value="'+esc(car.fuelType||'')+'" placeholder="Gasoline, diesel, E85, etc."></label>';return output.replace('<label class="full">VIN<input name="vin"',field+'<label class="full">VIN<input name="vin"')};
-</script></body></html>
+</script>
+<style>
+/* Dark liquid-glass panels keep the shop visible while preserving contrast. */
+#app .card,#authGate .card,#app .garage-vehicles-panel,#app .garage-coming,#app .invoice-page .invoice-hero{background:linear-gradient(145deg,rgba(46,46,51,.76),rgba(10,12,16,.84));border:1px solid rgba(255,255,255,.23);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 32px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
+#app .garage-home .clean-vehicle-grid .vehicle{background:linear-gradient(120deg,rgba(62,59,63,.67),rgba(15,17,21,.78));border:1px solid rgba(255,255,255,.19);border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#app .garage-vehicles-panel>.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:0 2px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
+#app .garage-vehicles-panel>.section-title h2{display:flex;align-items:center;margin:0;font-size:20px;line-height:1.25}
+#app .garage-vehicles-panel .garage-vehicle-toggle{min-height:44px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+#app .garage-home .clean-vehicle-grid{gap:10px}
+#app .garage-home .clean-vehicle-grid .vehicle-body{gap:2px;padding:14px 34px 14px 14px}
+#app .garage-home .clean-vehicle-grid .vehicle-title{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+#app .garage-home .clean-card-footer{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);line-height:1.35}
+#app .garage-home .garage-specs-link{margin-top:9px;border-radius:9px;background:rgba(111,29,40,.45);border-color:rgba(239,75,93,.65)}
+#app .family-item,#app .saved-invoice-row,#app .upgrade-entry,#app .fuel-summary div,#app .garage-coming-item,#app .due-card,#app .analytics-stat{background:rgba(20,22,27,.62);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#app .due-card{border-left-color:#e23b4e}#app .due-card.ok{border-left-color:#60b587}
+#app .quick-spec,#app .clean-details .spec{background:rgba(17,19,24,.4);border-color:rgba(255,255,255,.13)}
+#app input:not([type=checkbox]):not([type=radio]):not([type=file]),#app select,#app textarea,#authGate input:not([type=checkbox]){background:rgba(8,10,14,.7);border-color:rgba(255,255,255,.25);border-radius:10px}
+.menu-sheet{background:rgba(15,17,21,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}.menu-sheet .settings-panel{background:rgba(35,36,42,.65);border-color:rgba(255,255,255,.2)}
+@media(max-width:680px){#app .card,#authGate .card,#app .garage-vehicles-panel,#app .garage-coming,#app .invoice-page .invoice-hero{border-radius:14px}#app .garage-home .clean-vehicle-grid .vehicle-body{padding:12px 29px 12px 12px}#app .garage-home .clean-vehicle-grid .vehicle-title{font-size:16px}#app .garage-vehicles-panel .garage-vehicle-toggle{font-size:19px}}
+</style></body></html>
