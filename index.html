@@ -765,4 +765,13 @@ openCar=id=>{
 body{background-color:#08090b;background-image:linear-gradient(110deg,rgba(3,5,7,.4),rgba(4,6,8,.30) 50%,rgba(3,4,6,.46)),url('./redline-performance-shop.png');background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;background-attachment:fixed,fixed}
 #authGate{background:linear-gradient(110deg,rgba(3,5,7,.4),rgba(4,6,8,.3) 50%,rgba(3,4,6,.46)),url('./redline-performance-shop.png') center/cover no-repeat fixed!important}
 @media(max-width:680px){body{background-image:linear-gradient(rgba(3,5,7,.27),rgba(3,5,7,.4)),url('./redline-shop-phone.png');background-size:cover,cover;background-position:center top,center top}#authGate{background:linear-gradient(rgba(3,5,7,.27),rgba(3,5,7,.4)),url('./redline-shop-phone.png') center top/cover no-repeat fixed!important}}
+</style>
+<style>
+/* Fit the entire shop image to the phone's width and give the garage name room. */
+@media(max-width:680px){
+ body{background-color:#08090b;background-size:100% 100%,100% auto;background-position:center top,center top;background-repeat:no-repeat,no-repeat}
+ #authGate{background-color:#08090b!important;background-size:100% 100%,100% auto!important;background-position:center top,center top!important;background-repeat:no-repeat,no-repeat!important}
+ .active-garage-name:not([hidden]){margin:10px 13px 16px;padding:10px 12px;gap:6px 10px;flex-wrap:wrap;align-items:center;background:rgba(9,11,14,.86);border:1px solid #ffffff24;border-radius:9px;line-height:1.4}
+ .active-garage-name strong{font-size:15px}
+}
 </style></body></html>
