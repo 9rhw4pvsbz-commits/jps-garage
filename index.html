@@ -759,4 +759,10 @@ openCar=id=>{
 </style><script>
 /* Show the currently selected garage, including after switching or renaming. */
 (()=>{const bar=document.getElementById('activeGarageName');if(!bar)return;const update=()=>{const name=activeGarage?.name?.trim();bar.hidden=!user||!name;bar.querySelector('strong').textContent=name||''};const previousGarage=garage;garage=()=>{const result=previousGarage();update();return result};window.garage=garage;const previousRender=render;render=()=>{const result=previousRender();update();return result};for(const key of ['chooseFamilyGarage','renameGarage','menuFamily']){const previous=window[key];if(typeof previous==='function')window[key]=async(...args)=>{try{return await previous(...args)}finally{update()}}}db.auth.onAuthStateChange(()=>setTimeout(update,0));update()})();
-</script></body></html>
+</script>
+<style>
+/* A custom shop view, with a portrait version designed for phone screens. */
+body{background-color:#08090b;background-image:linear-gradient(110deg,rgba(3,5,7,.4),rgba(4,6,8,.30) 50%,rgba(3,4,6,.46)),url('./redline-performance-shop.png');background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;background-attachment:fixed,fixed}
+#authGate{background:linear-gradient(110deg,rgba(3,5,7,.4),rgba(4,6,8,.3) 50%,rgba(3,4,6,.46)),url('./redline-performance-shop.png') center/cover no-repeat fixed!important}
+@media(max-width:680px){body{background-image:linear-gradient(rgba(3,5,7,.27),rgba(3,5,7,.4)),url('./redline-shop-phone.png');background-size:cover,cover;background-position:center top,center top}#authGate{background:linear-gradient(rgba(3,5,7,.27),rgba(3,5,7,.4)),url('./redline-shop-phone.png') center top/cover no-repeat fixed!important}}
+</style></body></html>
