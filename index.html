@@ -865,4 +865,8 @@ if(!selected&&document.querySelector('.garage-home'))garage();
 .vehicle-section-nav button:not([style]):not([data-section="Overview"]):not([data-section="Quick specs"]):not([data-section="Due soon"]):not([data-section="Add service"]):not([data-section="Service history"]):not([data-section="Fuel"]):before{display:none}
 .menu-sheet .menu-list>button:before,.menu-sheet .settings-panel button:before{display:none}.menu-sheet .menu-list>button[onclick="menuGarage()"]{--rv-icon:var(--rv-car)}.menu-sheet .menu-list>button[onclick="menuAddVehicle()"]{--rv-icon:var(--rv-car)}.menu-sheet #serviceInvoiceMenu,.menu-sheet #savedInvoicesMenu{--rv-icon:var(--rv-invoice)}.menu-sheet #cleanSettings{--rv-icon:var(--rv-gear)}.menu-sheet .menu-list>button[onclick="menuGarage()"]:before,.menu-sheet .menu-list>button[onclick="menuAddVehicle()"]:before,.menu-sheet #serviceInvoiceMenu:before,.menu-sheet #savedInvoicesMenu:before,.menu-sheet #cleanSettings:before{display:inline-block}
 @media(max-width:600px){.garage-home .garage-quick-actions button:before,.vehicle-section-nav button:before{width:18px;height:18px}}
-</style></body></html>
+</style>
+<script>
+/* Search belongs on the garage home; hide it on vehicle and other pages. */
+(()=>{const main=document.getElementById('app'),search=document.querySelector('.garage-search-wrap');if(!main||!search)return;const update=()=>{const home=!!main.querySelector('.garage-home');search.hidden=!home;if(!home){const results=search.querySelector('.garage-search-results');if(results)results.hidden=true}};new MutationObserver(update).observe(main,{childList:true,subtree:true});update()})();
+</script></body></html>
