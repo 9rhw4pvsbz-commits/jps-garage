@@ -834,4 +834,23 @@ window.openServiceInvoice=(...args)=>{const result=styledInvoiceBase(...args);co
 const compactGarageBase=garage;
 garage=()=>{compactGarageBase();const panel=app.querySelector('.garage-vehicles-panel'),grid=panel?.querySelector('.clean-vehicle-grid');if(!grid)return;const cards=[...grid.querySelectorAll('.vehicle')],cars=D.cars||[];cards.forEach((card,index)=>{const car=cars[index],body=card.querySelector('.vehicle-body');if(!car||!body)return;const button=document.createElement('button');button.type='button';button.className='garage-specs-link';button.textContent='Shop specs';button.setAttribute('aria-label','Open shop specs for '+title(car));button.addEventListener('keydown',event=>event.stopPropagation());button.onclick=event=>{event.stopPropagation();openCar(car.id);showVehicleSection('Quick specs');window.scrollTo({top:0,behavior:'smooth'})};body.append(button)});if(cards.length<=2)return;grid.id='garageVehicleList';const heading=panel.querySelector('.section-title h2');if(!heading)return;const toggle=document.createElement('button');toggle.type='button';toggle.className='garage-vehicle-toggle';toggle.textContent='Your vehicles';toggle.setAttribute('aria-controls','garageVehicleList');heading.replaceChildren(toggle);let expanded=false;const draw=()=>{cards.forEach((card,index)=>card.hidden=!expanded&&index>=2);toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Your vehicles, collapse list':'Your vehicles, show all '+cards.length)};toggle.onclick=()=>{expanded=!expanded;draw()};draw()};window.garage=garage;
 if(!selected&&document.querySelector('.garage-home'))garage();
-</script></body></html>
+</script>
+<style>
+/* Consistent cards and fields across the garage, vehicles, invoices and menu. */
+#app .card,#authGate .card{border:1px solid rgba(255,255,255,.19);border-radius:14px;background:linear-gradient(145deg,rgba(30,29,32,.95),rgba(13,14,17,.95));box-shadow:0 8px 26px rgba(0,0,0,.35)}
+#app .card h2,#app .card h3{color:#f7f7f8;letter-spacing:-.02em;line-height:1.25}
+#app .card .muted,#authGate .muted{color:#c2c6cc;line-height:1.5}
+#app .family-item,#app .saved-invoice-row,#app .upgrade-entry,#app .fuel-summary div,#app .garage-coming-item{border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(8,10,13,.54)}
+#app .family-item,#app .saved-invoice-row,#app .upgrade-entry{padding:15px}
+#app .due-card{border-radius:10px;background:rgba(10,12,15,.68);border-color:#ffffff24;border-left-color:#d52b3d;box-shadow:none}
+#app .due-card.ok{border-left-color:#52aa78}
+#app .quick-specs-grid,#app .clean-details{border-color:#ffffff24;border-radius:10px;overflow:hidden}
+#app .quick-spec,#app .clean-details .spec{background:rgba(8,10,13,.34);border-color:#ffffff1c;line-height:1.45}
+#app .quick-spec b,#app .clean-details .spec b{color:#bfc4cb}
+#app .record{border-top-color:#ffffff1f;line-height:1.45}
+#app input:not([type=checkbox]):not([type=radio]):not([type=file]),#app select,#app textarea,#authGate input:not([type=checkbox]){min-height:46px;border:1px solid #ffffff32;border-radius:9px;background:#0e1013;color:#fff;box-shadow:none}
+#app input:focus-visible,#app select:focus-visible,#app textarea:focus-visible,#authGate input:focus-visible{outline:2px solid rgba(245,72,90,.7);outline-offset:1px;border-color:#e43a4d}
+#app label,#authGate label{line-height:1.4}
+.menu-sheet .settings-panel{border:1px solid #ffffff24;border-radius:11px;background:#0c0e11}
+@media(max-width:680px){#app .card,#authGate .card{border-radius:12px}#app .family-item,#app .saved-invoice-row,#app .upgrade-entry{padding:13px}#app input:not([type=checkbox]):not([type=radio]),#app select,#app textarea{font-size:16px}}
+</style></body></html>
