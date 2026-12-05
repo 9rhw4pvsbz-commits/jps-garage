@@ -1,0 +1,21 @@
+(function(root){
+ const fields=['year','make','model','engine','vin','mileage','nickname','fuelType','oilType','oilFilter','fuelFilter','airFilter','cabinAirFilter','drainSocket','tireSize','batteryGroup','wiperSizes','coolantType','sparkPlugs','brakePads','oilCapacity','frontTirePressure','rearTirePressure','lugTorque','coolantCapacity','oilInterval','tireInterval','brakeInterval','fluidInterval','airFilterInterval'];
+ async function prepare({data,id,values,photo,gallery,readImage,onProgress}){
+  const existing=(data.cars||[]).find(car=>car.id===id),car={...(existing||{}),id};
+  fields.forEach(key=>{if(values.has(key))car[key]=String(values.get(key)||'')});
+  const pictures=Array.from(gallery||[]).filter(file=>file&&file.size>0),oldGallery=Array.isArray(car.gallery)?car.gallery:[];
+  if(oldGallery.length+pictures.length>11)throw Error('This vehicle can have up to 11 gallery photos. Remove some selected photos and try again.');
+  if(photo&&photo.size){onProgress('Preparing the main photo…');car.photo=await readImage(photo)}
+  if(pictures.length){const result=[];for(let i=0;i<pictures.length;i++){onProgress('Preparing gallery photo '+(i+1)+' of '+pictures.length+'…');result.push(await readImage(pictures[i]))}car.gallery=[...oldGallery,...result]}
+  const cars=(data.cars||[]).slice(),index=cars.findIndex(item=>item.id===id);if(index<0)cars.push(car);else cars[index]=car;
+  return {data:{...data,cars},car};
+ }
+ async function sync({db,user,garage,data,timeoutMs=20000}){
+  if(!user)return;
+  const controller=new AbortController();let timer;
+  let request=garage?db.from('garages').update({data}).eq('id',garage.id).select('id'):db.from('garage_records').upsert({user_id:user.id,data},{onConflict:'user_id'}).select('user_id');
+  if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+  try{const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Saving took too long. Check your connection and check your garage before trying again.'))},timeoutMs)})]);if(response.error)throw Error(response.error.message||'Unable to sync the vehicle.');if(!response.data?.length)throw Error('The garage could not be updated. Check that you still have access.')}finally{clearTimeout(timer)}
+ }
+ root.VehicleSave={prepare,sync};
+})(globalThis);
