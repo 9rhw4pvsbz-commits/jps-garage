@@ -950,4 +950,29 @@ let garageReorderActive=false;
 const reorderGarageBase=garage;
 garage=()=>{reorderGarageBase();const panel=app.querySelector('.garage-vehicles-panel'),grid=panel?.querySelector('.clean-vehicle-grid'),heading=panel?.querySelector('.section-title');if(!panel||!grid||!heading)return;const cars=D.cars||[],cards=[...grid.querySelectorAll('.vehicle')];cards.forEach((card,index)=>{const car=cars[index],vehicleTitle=card.querySelector('.vehicle-title'),body=card.querySelector('.vehicle-body');if(!car||!vehicleTitle||!body)return;if(car.nickname?.trim()){const nickname=document.createElement('span');nickname.className='garage-nickname';nickname.textContent=' · '+car.nickname.trim();vehicleTitle.append(nickname)}if(!garageReorderActive)return;card.hidden=false;const controls=document.createElement('div');controls.className='garage-order-controls';[['Move up',-1],['Move down',1]].forEach(([label,delta])=>{const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;button.disabled=index+delta<0||index+delta>=cars.length;button.setAttribute('aria-label',label+' '+title(car));button.addEventListener('keydown',event=>event.stopPropagation());button.onclick=async event=>{event.stopPropagation();const from=(D.cars||[]).findIndex(item=>item.id===car.id),to=from+delta;if(from<0||to<0||to>=D.cars.length)return;[D.cars[from],D.cars[to]]=[D.cars[to],D.cars[from]];await save()};controls.append(button)});body.append(controls)});if(cars.length<2)return;const expand=heading.querySelector('.garage-vehicle-toggle');if(expand&&garageReorderActive)expand.hidden=true;const toggle=document.createElement('button');toggle.type='button';toggle.className='garage-order-toggle';toggle.textContent=garageReorderActive?'Done':'Reorder';toggle.setAttribute('aria-pressed',String(garageReorderActive));toggle.onclick=()=>{garageReorderActive=!garageReorderActive;garage()};const add=heading.querySelector('.garage-add-vehicle');if(add)add.before(toggle);else heading.append(toggle);if(garageReorderActive){const note=document.createElement('p');note.className='garage-order-instructions';note.textContent='Use Move up or Move down, then tap Done.';grid.before(note)}};window.garage=garage;
 if(!selected&&document.querySelector('.garage-home'))garage();
-</script></body></html>
+</script>
+<style>
+/* More space between phone controls and sections. */
+@media(max-width:680px){
+ #app{padding:14px 16px calc(64px + env(safe-area-inset-bottom))}
+ .garage-search-wrap:not([hidden]){margin-left:16px;margin-right:16px;margin-bottom:16px}
+ .garage-home .garage-welcome{padding:30px 8px 26px}
+ .garage-home .garage-quick-actions{gap:12px;margin-bottom:24px}
+ .garage-home .garage-quick-actions button{min-height:52px}
+ #app .garage-vehicles-panel,#app .garage-coming{padding:18px;margin-bottom:22px}
+ #app .garage-vehicles-panel>.section-title{gap:12px;margin-bottom:16px;padding-bottom:14px}
+ #app .garage-home .clean-vehicle-grid{gap:14px}
+ #app .garage-home .clean-vehicle-grid .vehicle-body{padding:15px 32px 15px 14px}
+ #app .garage-home .garage-specs-link{min-height:44px;margin-top:12px}
+ .garage-order-controls{gap:10px;margin-top:12px}.garage-order-controls button{min-height:44px}
+ .vehicle-section-nav{gap:10px;padding-bottom:15px;margin-bottom:9px}.vehicle-section-nav button{min-height:48px;padding:11px 16px}
+ .vehicle-tab-content .card{margin-bottom:20px;padding:18px}
+ #serviceForm,#vehicleForm,.upgrade-form,.mileage-log-form{gap:16px}
+ #serviceForm label,#vehicleForm label,.upgrade-form label,.mileage-log-form label{gap:7px;line-height:1.45}
+ #serviceForm .completed-checks,#serviceForm .maintenance-extra-grid{gap:10px}
+ #serviceForm .completed-checks label,#serviceForm .maintenance-extra-grid label{min-height:48px;padding:12px}
+ .invoice-page .invoice-form,#analyticsContent{gap:18px}.invoice-page .invoice-fields{gap:15px}
+ .menu-sheet .menu-list{gap:10px}.menu-sheet .menu-group-label{margin-top:18px}.menu-sheet .menu-list>button:not([hidden]),.menu-sheet .settings-panel button{min-height:48px}
+}
+@media(max-width:420px){#serviceForm .completed-checks,#serviceForm .maintenance-extra-grid{grid-template-columns:1fr}}
+</style></body></html>
