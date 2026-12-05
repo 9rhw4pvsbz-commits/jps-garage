@@ -975,4 +975,21 @@ if(!selected&&document.querySelector('.garage-home'))garage();
  .menu-sheet .menu-list{gap:10px}.menu-sheet .menu-group-label{margin-top:18px}.menu-sheet .menu-list>button:not([hidden]),.menu-sheet .settings-panel button{min-height:48px}
 }
 @media(max-width:420px){#serviceForm .completed-checks,#serviceForm .maintenance-extra-grid{grid-template-columns:1fr}}
-</style></body></html>
+</style>
+<style>
+/* Clear groups and consistent touch targets in the slide-out menu. */
+#menuPanel .menu-sheet{width:min(370px,100%);padding:20px 16px calc(22px + env(safe-area-inset-bottom));overflow-y:auto}
+#menuPanel .menu-sheet>.toolbar{padding:3px 3px 14px;border-bottom:1px solid #ffffff24}
+#menuPanel .menu-sheet>.toolbar h2{margin:0;font-size:21px}#menuPanel #menuStatus{margin-top:4px;line-height:1.4}
+#menuPanel .menu-list{display:grid;gap:6px;margin-top:12px}#menuPanel .menu-group-label{margin:16px 4px 3px;color:#b9bec6;font-size:12px;letter-spacing:.07em}
+#menuPanel .menu-list>button:not([hidden]),#menuPanel .settings-panel button{width:100%;min-height:48px;padding:12px 13px;text-align:left;border:1px solid #ffffff16;border-radius:9px;background:rgba(38,40,46,.72);font-size:14px;line-height:1.3}
+#menuPanel .menu-list>button:hover,#menuPanel .settings-panel button:hover{background:#34373e;border-color:#ffffff36}
+#menuPanel .settings-panel{gap:7px;margin-top:0;padding:11px;background:rgba(12,14,18,.65);border-radius:11px}
+#menuPanel .settings-section-label{padding:10px 3px 2px;color:#b9bec6;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+#menuPanel .settings-panel .garage-danger,#menuPanel #menuDeleteVehicle{color:#ffd2d6;border-color:#aa4050;background:rgba(82,27,34,.62)}
+#menuPanel #cleanSettings{display:flex;align-items:center;justify-content:flex-start}#menuPanel #cleanSettings:after{content:'⌄';margin-left:auto;color:#e3e5e8;font-size:20px;line-height:1}#menuPanel #cleanSettings[aria-expanded="true"]:after{transform:rotate(180deg)}
+@media(max-width:480px){#menuPanel .menu-sheet{width:min(360px,100%);padding:16px 14px calc(24px + env(safe-area-inset-bottom))}}
+</style><script>
+/* Reuse the existing menu actions while giving them clearer groups. */
+(()=>{const list=document.querySelector('.menu-list'),settings=document.getElementById('cleanSettings'),panel=list?.querySelector('.settings-panel');if(!list||!settings||!panel)return;list.querySelectorAll(':scope > .menu-group-label').forEach(item=>item.remove());const group=label=>{const item=document.createElement('div');item.className='menu-group-label';item.textContent=label;return item},move=(...items)=>items.filter(Boolean).forEach(item=>list.append(item));const vehicles=list.querySelector('[onclick="menuGarage()"]'),add=list.querySelector('[onclick="menuAddVehicle()"]'),remove=document.getElementById('menuDeleteVehicle'),invoice=document.getElementById('serviceInvoiceMenu'),saved=document.getElementById('savedInvoicesMenu');move(group('Vehicles'),vehicles,add,remove,serviceMenu,group('Invoices'),invoice,saved,group('Account & garage'),settings,panel);if(vehicles)vehicles.textContent='My vehicles';if(add)add.textContent='Add vehicle';if(remove)remove.textContent='Delete vehicle';serviceMenu.textContent='Due soon';if(invoice)invoice.textContent='Create invoice';if(saved)saved.textContent='Saved invoices';settings.textContent='Settings';settings.setAttribute('aria-controls','garageSettingsPanel');settings.setAttribute('aria-expanded',String(!panel.hidden));panel.id='garageSettingsPanel';settings.addEventListener('click',()=>settings.setAttribute('aria-expanded',String(!panel.hidden)));const title=panel.querySelector(':scope > b');if(title)title.hidden=true;const label=(text,before)=>{if(!before)return;const item=document.createElement('div');item.className='settings-section-label';item.textContent=text;before.before(item)};const family=panel.querySelector('[onclick="menuFamily()"]'),account=panel.querySelector('[onclick="menuAccountAction()"]'),backup=document.getElementById('garageBackupButton'),del=document.getElementById('deleteAccountOption');if(family)family.textContent='My garages & join codes';if(account)account.textContent='Account & sign-in';label('Garages',family);label('Backups',backup);label('Account',account);if(del)del.textContent='Delete my account'})();
+</script></body></html>
