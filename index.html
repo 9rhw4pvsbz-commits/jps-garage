@@ -1064,8 +1064,10 @@ openCar=id=>{reliableServiceVehicleBase(id);const formEl=document.getElementById
 (()=>{const panel=document.querySelector('.settings-panel'),settings=document.getElementById('cleanSettings'),menu=document.getElementById('menuButton');if(!panel)return;const box=document.createElement('div');box.className='last-garage-sync';box.setAttribute('aria-live','polite');const label=document.createElement('strong'),detail=document.createElement('span');label.textContent='Last synced';box.append(label,detail);panel.prepend(box);const update=()=>{if(!user){detail.textContent='Sign in to sync your garage.';return}const value=GarageSync.lastSave(user.id,activeGarage?.id),date=value&&new Date(value);detail.textContent=date&&!Number.isNaN(date.getTime())?'Last successful save from this device: '+date.toLocaleString():'No confirmed save from this device yet.'};settings?.addEventListener('click',update);menu?.addEventListener('click',update);update()})();
 </script>
 <style>
-.vehicle-overview-actions{display:none}
-@media(max-width:680px){#app .toolbar.overview-actions-ready>.action-row{display:none}#app .vehicle-overview-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}#app .vehicle-overview-actions button{flex:1 1 125px;min-height:46px;padding:10px 12px}}
+#app .toolbar.overview-actions-ready>.action-row{display:none}
+#app .vehicle-overview-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+#app .vehicle-overview-actions button{min-height:46px;padding:10px 16px}
+@media(max-width:680px){#app .vehicle-overview-actions button{flex:1 1 125px;padding:10px 12px}}
 </style>
 <script>
 const overviewActionsVehicleBase=openCar;
