@@ -1047,6 +1047,19 @@ openCar=id=>{reliableServiceVehicleBase(id);const formEl=document.getElementById
 .garage-sync-status{position:fixed;z-index:300;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 24px));padding:12px 14px;border:1px solid #ffffff35;border-radius:11px;background:#202329;color:#fff;box-shadow:0 8px 26px #0009;font-size:14px;line-height:1.4}.garage-sync-status[data-kind="error"]{background:#431d25;border-color:#e76778}.garage-sync-status[data-kind="saved"]{background:#183629;border-color:#5caa78}.garage-sync-status span{flex:1}.garage-sync-status button{flex:none;background:transparent;border:1px solid #ffffff50;color:#fff;padding:7px 10px;border-radius:7px;font-size:13px}.garage-sync-status[hidden]{display:none!important}
 </style>
 <style>.last-garage-sync{padding:10px 12px;border:1px solid #ffffff20;border-radius:9px;color:#cbd0d6;font-size:13px;line-height:1.45}.last-garage-sync strong{display:block;color:#fff;font-size:14px;margin-bottom:2px}</style>
+<style>
+/* Give each vehicle room to breathe while keeping all existing controls. */
+#app .garage-home .clean-vehicle-grid{gap:14px}
+#app .garage-home .clean-vehicle-grid .vehicle{min-width:0;overflow:hidden;border-color:#ffffff24;border-radius:15px;background:linear-gradient(120deg,rgba(46,46,51,.8),rgba(17,18,22,.86))}
+#app .garage-home .clean-vehicle-grid .vehicle-body{min-width:0;gap:5px;padding:18px 38px 18px 16px}
+#app .garage-home .clean-vehicle-grid .vehicle-title{font-size:17px;line-height:1.3}
+#app .garage-home .clean-vehicle-grid .miles{margin-top:1px;color:#e4e6e9;font-size:14px}
+#app .garage-home .clean-card-footer{margin-top:7px;padding-top:9px;line-height:1.4}
+#app .vehicle-section-nav{gap:9px;padding:5px 2px 14px;margin-bottom:10px}
+#app .vehicle-section-nav button{min-height:46px;border-radius:10px;white-space:nowrap}
+#app .vehicle-tab-content .card{padding:22px;margin-bottom:18px}
+@media(max-width:680px){#app .garage-home .clean-vehicle-grid{gap:12px}#app .garage-home .clean-vehicle-grid .vehicle{grid-template-columns:minmax(100px,35%) minmax(0,1fr)}#app .garage-home .clean-vehicle-grid .vehicle-body{padding:15px 30px 15px 12px}#app .garage-home .clean-vehicle-grid .vehicle-title{font-size:15px}#app .garage-home .clean-vehicle-grid .miles{font-size:13px}#app .garage-home .clean-card-footer{font-size:12px}#app .vehicle-tab-content .card{padding:18px;margin-bottom:16px}#app .vehicle-section-nav{gap:8px;scroll-padding-inline:4px}}
+</style>
 <script>
 (()=>{const panel=document.querySelector('.settings-panel'),settings=document.getElementById('cleanSettings'),menu=document.getElementById('menuButton');if(!panel)return;const box=document.createElement('div');box.className='last-garage-sync';box.setAttribute('aria-live','polite');const label=document.createElement('strong'),detail=document.createElement('span');label.textContent='Last synced';box.append(label,detail);panel.prepend(box);const update=()=>{if(!user){detail.textContent='Sign in to sync your garage.';return}const value=GarageSync.lastSave(user.id,activeGarage?.id),date=value&&new Date(value);detail.textContent=date&&!Number.isNaN(date.getTime())?'Last successful save from this device: '+date.toLocaleString():'No confirmed save from this device yet.'};settings?.addEventListener('click',update);menu?.addEventListener('click',update);update()})();
 </script></body></html>
