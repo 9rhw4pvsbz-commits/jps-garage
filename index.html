@@ -1091,4 +1091,9 @@ window.showVehicleSection=name=>{if(name==='Due soon'||name==='Recalls'){overvie
 <script>
 const cleanerServiceVehicleBase=openCar;
 openCar=id=>{cleanerServiceVehicleBase(id);const form=document.getElementById('serviceForm'),picker=form?.querySelector('.maintenance-picker');if(!form||!picker||form.querySelector('.service-selection-summary'))return;const summary=document.createElement('p');summary.className='service-selection-summary';summary.setAttribute('aria-live','polite');picker.after(summary);const update=()=>{const selected=[...picker.querySelectorAll('[name="completedTasks"]:checked')].map(input=>input.parentElement.textContent.trim()),extra=[...picker.querySelectorAll('[name="extraMaintenance"]:checked')].map(input=>input.value),custom=picker.querySelector('.maintenance-custom input')?.value.trim(),jobs=[...selected,...extra,...(custom?[custom]:[])];summary.textContent=jobs.length?'Selected: '+jobs.join(', '):'Choose the work completed, or add your own.'};picker.addEventListener('change',update);picker.addEventListener('input',update);update()};window.openCar=openCar;
+</script>
+<style>#serviceForm .service-interval-calc .service-interval-row,#serviceForm .service-interval-calc .service-interval-result[hidden]{display:none!important}</style>
+<script>
+const savedMileageDisplayVehicleBase=openCar;
+openCar=id=>{savedMileageDisplayVehicleBase(id);const box=document.querySelector('#serviceForm .service-interval-calc');if(!box)return;const title=box.querySelector('h3'),description=box.querySelector('p'),results=box.querySelectorAll('.service-interval-result');if(title)title.textContent='Next service mileage';if(description)description.textContent='Based on the intervals saved for this vehicle.';if(results.length>1)results[results.length-1].hidden=true};window.openCar=openCar;
 </script></body></html>
