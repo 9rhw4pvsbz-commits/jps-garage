@@ -18,7 +18,7 @@
    if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Saving took too long. Check your connection and check your garage before trying again.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Unable to sync the change.');if(!response.data?.length)throw Error('The garage could not be updated. Check that you still have access.');
-   root.GarageSync?.success(ticket);
+  root.GarageSync?.recordSave(user.id,garage?.id);root.GarageSync?.success(ticket);
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  root.VehicleSave={prepare,sync};
