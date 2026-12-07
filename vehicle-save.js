@@ -12,10 +12,14 @@
  }
  async function sync({db,user,garage,data,timeoutMs=20000}){
   if(!user)return;
-  const controller=new AbortController();let timer;
-  let request=garage?db.from('garages').update({data}).eq('id',garage.id).select('id'):db.from('garage_records').upsert({user_id:user.id,data},{onConflict:'user_id'}).select('user_id');
-  if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
-  try{const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Saving took too long. Check your connection and check your garage before trying again.'))},timeoutMs)})]);if(response.error)throw Error(response.error.message||'Unable to sync the vehicle.');if(!response.data?.length)throw Error('The garage could not be updated. Check that you still have access.')}finally{clearTimeout(timer)}
+  const ticket=root.GarageSync?.begin();let timer,controller;
+  try{
+   controller=new AbortController();let request=garage?db.from('garages').update({data}).eq('id',garage.id).select('id'):db.from('garage_records').upsert({user_id:user.id,data},{onConflict:'user_id'}).select('user_id');
+   if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Saving took too long. Check your connection and check your garage before trying again.'))},timeoutMs)})]);
+   if(response.error)throw Error(response.error.message||'Unable to sync the change.');if(!response.data?.length)throw Error('The garage could not be updated. Check that you still have access.');
+   root.GarageSync?.success(ticket);
+  }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  root.VehicleSave={prepare,sync};
 })(globalThis);
