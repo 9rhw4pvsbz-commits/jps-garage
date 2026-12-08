@@ -8,5 +8,11 @@
   const cars=(data.cars||[]).slice(),miles=Number(record.mileage),car={...cars[index]};if(Number.isFinite(miles)&&miles>Number(car.mileage||0))car.mileage=String(miles);cars[index]=car;
   return {data:{...data,cars,records},record};
  }
- root.ServiceSave={prepare};
+ function prepareEdit({data,recordId,values,receiptData,receiptName}){
+  const records=(data.records||[]).slice(),index=records.findIndex(record=>record.id===recordId);if(index<0)throw Error('This service record could not be found. Return to the vehicle and try again.');
+  const original=records[index],record={...original};for(const name of ['service','date','category','mileage','cost','due','notes'])record[name]=values.get(name)||'';record.completedTasks=values.getAll('completedTasks');if(receiptData!==undefined){record.receipt=receiptData;record.receiptName=receiptName||'Receipt'}records[index]=record;
+  const cars=(data.cars||[]).slice(),vehicleIndex=cars.findIndex(car=>car.id===record.vehicle),raw=String(record.mileage).trim(),mileage=Number(raw);if(vehicleIndex>=0&&raw!==''&&Number.isFinite(mileage)&&mileage>=0&&mileage>Number(cars[vehicleIndex].mileage||0))cars[vehicleIndex]={...cars[vehicleIndex],mileage:String(mileage)};
+  return {data:{...data,cars,records},record};
+ }
+ root.ServiceSave={prepare,prepareEdit};
 })(globalThis);
