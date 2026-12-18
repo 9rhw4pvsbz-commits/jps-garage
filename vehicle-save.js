@@ -21,5 +21,17 @@
   root.GarageSync?.recordSave(user.id,garage?.id);root.GarageSync?.success(ticket);
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
- root.VehicleSave={prepare,sync};
+ async function syncItem({db,user,garage,action,item,timeoutMs=30000}){
+  if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
+  const ticket=root.GarageSync?.begin();let timer,controller;
+  try{
+   controller=new AbortController();let request=db.rpc('redline_save_item',{p_garage:garage.id,p_action:action,p_item:item});
+   if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check your garage before trying again.'))},timeoutMs)})]);
+   if(response.error)throw Error(response.error.message||'Could not save to the garage.');
+   if(!response.data||!Array.isArray(response.data.cars)||!Array.isArray(response.data.records))throw Error('The garage did not confirm the save. Check it before trying again.');
+   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
+  }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
+ }
+ root.VehicleSave={prepare,sync,syncItem};
 })(globalThis);
