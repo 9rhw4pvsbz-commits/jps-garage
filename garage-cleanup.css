@@ -20,3 +20,7 @@
  #app .vehicle-tab-content[data-vehicle-section="Overview"] .vehicle-cover .gallery-main{max-height:38vh}
  #menuPanel .menu-list{gap:8px}
 }
+/* Keep the garage return separate from the vehicle navigation. */
+#app .toolbar.overview-actions-ready{margin:10px 0 18px}
+#app .toolbar.overview-actions-ready>button:first-child{min-height:44px;padding:10px 16px}
+@media(max-width:680px){#app .toolbar.overview-actions-ready{margin:12px 0 20px}}
