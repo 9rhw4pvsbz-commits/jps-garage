@@ -14,11 +14,11 @@
   if(!user)return;
   const ticket=root.GarageSync?.begin();let timer,controller;
   try{
-   controller=new AbortController();let request=garage?db.from('garages').update({data}).eq('id',garage.id).select('id'):db.from('garage_records').upsert({user_id:user.id,data},{onConflict:'user_id'}).select('user_id');
+   controller=new AbortController();let request=garage?db.from('garages').update({data}).eq('id',garage.id).select('id,rv_revision'):db.from('garage_records').upsert({user_id:user.id,data},{onConflict:'user_id'}).select('user_id');
    if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Saving took too long. Check your connection and check your garage before trying again.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Unable to sync the change.');if(!response.data?.length)throw Error('The garage could not be updated. Check that you still have access.');
-  root.GarageSync?.recordSave(user.id,garage?.id);root.GarageSync?.success(ticket);
+  if(garage&&response.data[0]?.rv_revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,response.data[0].rv_revision);root.GarageSync?.recordSave(user.id,garage?.id);root.GarageSync?.success(ticket);
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  async function syncItem({db,user,garage,action,item,timeoutMs=30000}){
@@ -30,7 +30,7 @@
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check your garage before trying again.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');
    if(!response.data||!Array.isArray(response.data.cars)||!Array.isArray(response.data.records))throw Error('The garage did not confirm the save. Check it before trying again.');
-   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
+   const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  async function syncEdit({db,user,garage,kind,item,expected,vehicleId,remove=false,timeoutMs=30000}){
@@ -44,7 +44,7 @@
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check your garage before trying again.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');
    if(!response.data||!Array.isArray(response.data.cars)||!Array.isArray(response.data.records))throw Error('The garage did not confirm the save. Check it before trying again.');
-   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
+   const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  async function syncList({db,user,garage,list,vehicleId=null,item,expected=null,remove=false,timeoutMs=30000}){
@@ -54,7 +54,7 @@
   try{controller=new AbortController();let request=db.rpc('redline_save_list_item',{p_garage:garage.id,p_list:list,p_vehicle:vehicleId,p_item:item,p_expected:expected,p_delete:remove});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check your garage before trying again.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');if(!response.data||!Array.isArray(response.data.cars)||!Array.isArray(response.data.records))throw Error('The garage did not confirm the save. Check it before trying again.');
-   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
+   const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  function carChanges(before,after){const result={};for(const key of [...fields,'photo','gallery','maintenanceNote']){if(!Object.prototype.hasOwnProperty.call(after,key))continue;const had=Object.prototype.hasOwnProperty.call(before,key);if(had&&(before[key]===after[key]||JSON.stringify(before[key])===JSON.stringify(after[key])))continue;result[key]={had,old:had?before[key]:null,value:after[key]}}return result}
@@ -66,7 +66,7 @@
   try{controller=new AbortController();let request=db.rpc(methods[action][0],methods[action][1]);if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check your garage before trying again.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');if(!response.data||!Array.isArray(response.data.cars)||!Array.isArray(response.data.records))throw Error('The garage did not confirm the save. Check it before trying again.');
-   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
+   const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  root.VehicleSave={prepare,sync,syncItem,syncEdit,syncList,carChanges,syncCar};
