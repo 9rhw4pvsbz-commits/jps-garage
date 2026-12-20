@@ -1,0 +1,22 @@
+/* A calmer visual hierarchy across the garage and vehicle pages. */
+#app .garage-home .garage-welcome{padding:24px 12px 20px}
+#app .garage-home .garage-quick-actions{gap:10px;margin-bottom:20px}
+#app .garage-home .garage-quick-actions button{border-color:rgba(216,59,76,.45);background:rgba(18,19,23,.78);box-shadow:none}
+#app .garage-home .garage-vehicles-panel{border-color:rgba(255,255,255,.13)}
+#app .garage-home .clean-vehicle-grid .vehicle{border-color:rgba(255,255,255,.13);background:linear-gradient(115deg,rgba(39,40,45,.86),rgba(19,20,24,.91));box-shadow:none}
+#app .garage-home .clean-vehicle-grid .vehicle-title{font-weight:750;line-height:1.35}
+#app .garage-home .clean-card-footer{border-color:rgba(255,255,255,.09)}
+#app .vehicle-section-nav.vehicle-workspace-nav{gap:8px;margin-bottom:14px}
+#app .vehicle-workspace-nav>button{font-weight:700;line-height:1.3}
+#app .vehicle-tab-content[data-vehicle-section="Overview"] .vehicle-cover img,
+#app .vehicle-tab-content[data-vehicle-section="Overview"] .vehicle-cover .gallery-main{max-height:46vh;object-fit:contain}
+#menuPanel .menu-sheet .menu-list>button:not([hidden]){border-color:rgba(255,255,255,.09);font-weight:700}
+#menuPanel .menu-group-label{letter-spacing:.09em;color:#afb3ba}
+@media(max-width:680px){
+ #app .garage-home .garage-welcome{padding:22px 10px 20px}
+ #app .garage-home .garage-quick-actions{gap:10px;margin-bottom:18px}
+ #app .garage-home .clean-vehicle-grid .vehicle-body{padding-top:16px;padding-bottom:16px}
+ #app .vehicle-tab-content[data-vehicle-section="Overview"] .vehicle-cover img,
+ #app .vehicle-tab-content[data-vehicle-section="Overview"] .vehicle-cover .gallery-main{max-height:38vh}
+ #menuPanel .menu-list{gap:8px}
+}
