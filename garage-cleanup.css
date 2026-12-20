@@ -24,3 +24,7 @@
 #app .toolbar.overview-actions-ready{margin:10px 0 18px}
 #app .toolbar.overview-actions-ready>button:first-child{min-height:44px;padding:10px 16px}
 @media(max-width:680px){#app .toolbar.overview-actions-ready{margin:12px 0 20px}}
+#app .quick-spec .part-number-copy,#app .spec .part-number-copy{min-height:36px;margin-top:8px;padding:7px 12px;font-size:12px;align-self:start}
+#app .part-number-copy-status{display:block;margin-top:4px;color:#d3d7dc;font-size:12px}
+#app .part-number-copy-status:empty{display:none}
+#app .part-number-copy-fallback{display:block;width:100%;min-height:54px;margin-top:6px;font-size:16px}
