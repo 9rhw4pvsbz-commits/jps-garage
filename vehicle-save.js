@@ -33,5 +33,19 @@
    root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
- root.VehicleSave={prepare,sync,syncItem};
+ async function syncEdit({db,user,garage,kind,item,expected,vehicleId,remove=false,timeoutMs=30000}){
+  if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
+  if(!['service','upgrade'].includes(kind))throw Error('Unsupported change.');
+  const ticket=root.GarageSync?.begin();let timer,controller;
+  try{
+   controller=new AbortController();const name=kind==='service'?'redline_edit_service':'redline_save_upgrade';
+   const args=kind==='service'?{p_garage:garage.id,p_record:item,p_expected:expected}:{p_garage:garage.id,p_vehicle:vehicleId,p_upgrade:item,p_expected:expected,p_delete:remove};
+   let request=db.rpc(name,args);if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check your garage before trying again.'))},timeoutMs)})]);
+   if(response.error)throw Error(response.error.message||'Could not save to the garage.');
+   if(!response.data||!Array.isArray(response.data.cars)||!Array.isArray(response.data.records))throw Error('The garage did not confirm the save. Check it before trying again.');
+   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
+  }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
+ }
+ root.VehicleSave={prepare,sync,syncItem,syncEdit};
 })(globalThis);
