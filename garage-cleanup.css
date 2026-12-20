@@ -28,3 +28,14 @@
 #app .part-number-copy-status{display:block;margin-top:4px;color:#d3d7dc;font-size:12px}
 #app .part-number-copy-status:empty{display:none}
 #app .part-number-copy-fallback{display:block;width:100%;min-height:54px;margin-top:6px;font-size:16px}
+/* Clear invoice sections and leave enough room for mobile inputs. */
+#app .invoice-page .invoice-hero{align-items:center;gap:16px}
+#app .invoice-page .invoice-hero .muted{line-height:1.5;max-width:52ch}
+#app .invoice-page .invoice-section{padding:20px;border-color:rgba(255,255,255,.13)}
+#app .invoice-page .invoice-section h3{margin-bottom:16px}
+#app .invoice-garage-link{display:grid;gap:8px;margin:0 0 18px;font-size:14px;font-weight:700}
+#app .invoice-garage-link select{width:100%;min-height:46px}
+#app .invoice-link-hint{font-size:13px;line-height:1.45;font-weight:400}
+#app .vehicle-linked-invoice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+#app .vehicle-linked-invoice .muted{margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:680px){#app .invoice-page .invoice-section{padding:16px}#app .vehicle-linked-invoice{align-items:flex-start;flex-wrap:wrap}#app .vehicle-linked-invoice button{min-height:44px}}
