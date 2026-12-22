@@ -38,12 +38,26 @@
   if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
   const ticket=root.GarageSync?.begin(),prior=root.GarageUpdates?.revision?.();let timer,controller;
   try{
-   controller=new AbortController();let request=db.rpc('redline_save_service_compact',{p_garage:garage.id,p_item:item});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   controller=new AbortController();let request=db.rpc('redline_save_service_fast',{p_garage:garage.id,p_item:item});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check service history before retrying.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');const result=response.data;
-   if(!result?.record||result.record.id!==item.id||result.record.vehicle!==item.vehicle)throw Error('The garage did not confirm this service. Check service history before retrying.');
+   const hasReceipt=Object.prototype.hasOwnProperty.call(item,'receipt');if(!result?.record||result.record.id!==item.id||result.record.vehicle!==item.vehicle||result.receipt_present!==hasReceipt)throw Error('The garage did not confirm this service. Check service history before retrying.');
+   const record={...result.record};if(hasReceipt)record.receipt=item.receipt;
    const revision=Number(result.revision),needsRefresh=prior==null||!Number.isSafeInteger(revision)||revision!==prior+1;if(!needsRefresh)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);else setTimeout(()=>root.GarageUpdates?.check(),0);
-   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return {...result,needsRefresh};
+   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return {...result,record,needsRefresh};
+  }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
+ }
+ async function syncServiceEdit({db,user,garage,item,expected,timeoutMs=30000}){
+  if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
+  const ticket=root.GarageSync?.begin(),prior=root.GarageUpdates?.revision?.();let timer,controller;
+  try{
+   controller=new AbortController();let request=db.rpc('redline_edit_service_fast',{p_garage:garage.id,p_record:item,p_expected:expected});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check service history before retrying.'))},timeoutMs)})]);
+   if(response.error)throw Error(response.error.message||'Could not save to the garage.');const result=response.data,hasReceipt=Object.prototype.hasOwnProperty.call(item,'receipt');
+   if(!result?.record||result.record.id!==item.id||result.record.vehicle!==item.vehicle||result.receipt_present!==hasReceipt)throw Error('The garage did not confirm the edited service. Check service history before retrying.');
+   const record={...result.record};if(hasReceipt)record.receipt=item.receipt;
+   const revision=Number(result.revision),needsRefresh=prior==null||!Number.isSafeInteger(revision)||revision!==prior+1;if(!needsRefresh)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);else setTimeout(()=>root.GarageUpdates?.check(),0);
+   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return {...result,record,needsRefresh};
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  async function syncEdit({db,user,garage,kind,item,expected,vehicleId,remove=false,timeoutMs=30000}){
@@ -82,5 +96,5 @@
    const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
- root.VehicleSave={prepare,sync,syncItem,syncService,syncEdit,syncList,carChanges,syncCar};
+ root.VehicleSave={prepare,sync,syncItem,syncService,syncServiceEdit,syncEdit,syncList,carChanges,syncCar};
 })(globalThis);
