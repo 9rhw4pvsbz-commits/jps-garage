@@ -42,8 +42,8 @@
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check service history before retrying.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');const result=response.data;
    if(!result?.record||result.record.id!==item.id||result.record.vehicle!==item.vehicle)throw Error('The garage did not confirm this service. Check service history before retrying.');
-   const revision=Number(result.revision);if(prior!=null&&Number.isSafeInteger(revision)&&revision===prior+1)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);else if(Number.isSafeInteger(revision))setTimeout(()=>root.GarageUpdates?.check(),0);
-   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return result;
+   const revision=Number(result.revision),needsRefresh=prior==null||!Number.isSafeInteger(revision)||revision!==prior+1;if(!needsRefresh)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);else setTimeout(()=>root.GarageUpdates?.check(),0);
+   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return {...result,needsRefresh};
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  async function syncEdit({db,user,garage,kind,item,expected,vehicleId,remove=false,timeoutMs=30000}){
