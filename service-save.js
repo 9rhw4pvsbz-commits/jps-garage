@@ -14,5 +14,12 @@
   const cars=(data.cars||[]).slice(),vehicleIndex=cars.findIndex(car=>car.id===record.vehicle),raw=String(record.mileage).trim(),mileage=Number(raw);if(vehicleIndex>=0&&raw!==''&&Number.isFinite(mileage)&&mileage>=0&&mileage>Number(cars[vehicleIndex].mileage||0))cars[vehicleIndex]={...cars[vehicleIndex],mileage:String(mileage)};
   return {data:{...data,cars,records},record};
  }
- root.ServiceSave={prepare,prepareEdit};
+ function mergeConfirmed({data,record,mileage}){
+  if(!data||!Array.isArray(data.cars)||!Array.isArray(data.records)||!record?.id||!record.vehicle)throw Error('The saved service could not be displayed. Reopen your garage.');
+  const index=data.cars.findIndex(car=>car.id===record.vehicle);if(index<0)throw Error('The service was saved, but this vehicle is not in the current view. Refresh your garage.');
+  const records=data.records.slice(),recordIndex=records.findIndex(item=>item.id===record.id);if(recordIndex<0)records.push(record);else records[recordIndex]=record;
+  const cars=data.cars.slice(),raw=String(mileage??'').trim(),miles=Number(raw),current=Number(cars[index].mileage||0);if(raw!==''&&Number.isFinite(miles)&&miles>current)cars[index]={...cars[index],mileage:String(mileage)};
+  return {...data,cars,records};
+ }
+ root.ServiceSave={prepare,prepareEdit,mergeConfirmed};
 })(globalThis);

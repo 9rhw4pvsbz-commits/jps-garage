@@ -10,7 +10,7 @@
   function clearForm(form){if(form)dirtyForms.delete(form)}
   function dismiss(){dismissed=latest;options.hide()}
   async function refresh(){const c=context();if(!c||refreshing)return;if(options.isSaving()){options.show('A save is still in progress. Try refreshing when it finishes.');return}if(options.hasEditing(dirtyForms)&&!options.confirmDiscard())return;const current=generation,edits=editRevision,page=options.pageToken(),data=options.dataToken();refreshing=true;options.setBusy(true);try{const row=await options.fetchGarage(c);if(!row||!row.data)throw Error('Could not load the garage.');const after=context();if(!after||current!==generation)return;if(edits!==editRevision||page!==options.pageToken()||data!==options.dataToken()||options.isSaving()){options.show('The garage changed while refreshing. Finish your work and try again.');return}options.apply(row);garageRef=row;seen=version(row.rv_revision);latest=null;dismissed=null;generation++;options.hide()}catch(_){const after=context();if(after&&current===generation)options.show('Could not refresh. Check your connection and try again.')}finally{refreshing=false;options.setBusy(false)}}
-  return {check,refresh,acknowledge,markEdited,clearForm,dismiss,context};
+  return {check,refresh,acknowledge,revision:()=>{context();return seen},markEdited,clearForm,dismiss,context};
  }
  root.GarageUpdateMonitor={create};
 })(globalThis);
