@@ -85,6 +85,18 @@
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
  function carChanges(before,after){const result={};for(const key of [...fields,'photo','gallery','maintenanceNote']){if(!Object.prototype.hasOwnProperty.call(after,key))continue;const had=Object.prototype.hasOwnProperty.call(before,key);if(had&&(before[key]===after[key]||JSON.stringify(before[key])===JSON.stringify(after[key])))continue;result[key]={had,old:had?before[key]:null,value:after[key]}}return result}
+ async function syncNote({db,user,garage,vehicleId,change,timeoutMs=30000}){
+  if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
+  const ticket=root.GarageSync?.begin(),prior=root.GarageUpdates?.revision?.();let timer,controller;
+  try{
+   controller=new AbortController();let request=db.rpc('redline_save_note_fast',{p_garage:garage.id,p_vehicle:vehicleId,p_change:change});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The note save was not confirmed. Check the garage before trying again.'))},timeoutMs)})]);
+   if(response.error)throw Error(response.error.message||'Could not save the note.');const result=response.data;
+   if(!result||result.vehicle!==vehicleId||result.note!==change.value)throw Error('The garage did not confirm the note. Check it before trying again.');
+   const revision=Number(result.revision),needsRefresh=prior==null||!Number.isSafeInteger(revision)||revision!==prior+1;if(!needsRefresh)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);else setTimeout(()=>root.GarageUpdates?.check(),0);
+   root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return {...result,needsRefresh};
+  }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
+ }
  async function syncCar({db,user,garage,action,vehicleId,changes,expected,order,timeoutMs=30000}){
   if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
   const methods={patch:['redline_patch_car',{p_garage:garage.id,p_vehicle:vehicleId,p_changes:changes}],delete:['redline_delete_vehicle',{p_garage:garage.id,p_vehicle:vehicleId}],reorder:['redline_reorder_cars',{p_garage:garage.id,p_expected:expected,p_order:order}]};
@@ -96,5 +108,5 @@
    const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
- root.VehicleSave={prepare,sync,syncItem,syncService,syncServiceEdit,syncEdit,syncList,carChanges,syncCar};
+ root.VehicleSave={prepare,sync,syncItem,syncService,syncServiceEdit,syncEdit,syncList,carChanges,syncNote,syncCar};
 })(globalThis);

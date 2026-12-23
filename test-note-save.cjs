@@ -1,0 +1,7 @@
+const assert=require('assert').strict;require('./vehicle-save.js');
+(async()=>{let acknowledged=0,failed=0;globalThis.GarageSync={begin:()=>({}),success:()=>{},failure:()=>failed++,recordSave:()=>{}};globalThis.GarageUpdates={revision:()=>10,acknowledge:()=>acknowledged++,check:()=>{}};let call;
+const db={rpc:(name,args)=>{call={name,args};return Promise.resolve({data:{vehicle:'car1',note:'',revision:11}})}};
+const before={id:'car1',maintenanceNote:'test',photo:'untouched'},after={...before,maintenanceNote:''},changes=VehicleSave.carChanges(before,after);assert.deepEqual(Object.keys(changes),['maintenanceNote']);const result=await VehicleSave.syncNote({db,user:{id:'u'},garage:{id:'g'},vehicleId:'car1',change:changes.maintenanceNote});assert.equal(call.name,'redline_save_note_fast');assert.equal(result.note,'');assert.equal(result.needsRefresh,false);assert.equal(acknowledged,1);
+await assert.rejects(VehicleSave.syncNote({db:{rpc:()=>Promise.resolve({error:{message:'statement timeout'}})},user:{id:'u'},garage:{id:'g'},vehicleId:'car1',change:changes.maintenanceNote}),/statement timeout/);assert.equal(failed,1);
+await assert.rejects(VehicleSave.syncNote({db:{rpc:()=>Promise.resolve({data:{vehicle:'car1',note:'not cleared',revision:11}})},user:{id:'u'},garage:{id:'g'},vehicleId:'car1',change:changes.maintenanceNote}),/did not confirm/);
+console.log('PASS: note-only changes, shared save confirmation, and error handling');})().catch(e=>{console.error(e);process.exitCode=1});
