@@ -34,11 +34,11 @@
    const revision=response.data.__rv_revision;delete response.data.__rv_revision;if(revision!=null)root.GarageUpdates?.acknowledge(user.id,garage.id,revision);root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return response.data;
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
- async function syncService({db,user,garage,item,timeoutMs=30000}){
+ async function syncService({db,user,garage,item,photo=null,timeoutMs=30000}){
   if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
   const ticket=root.GarageSync?.begin(),prior=root.GarageUpdates?.revision?.();let timer,controller;
   try{
-   controller=new AbortController();let request=db.rpc('redline_save_service_fast',{p_garage:garage.id,p_item:item});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   controller=new AbortController();let request=photo?db.rpc('redline_store_service_photo',{p_garage:garage.id,p_item:item,p_photo_id:photo.id,p_photo:photo.data,p_expected:null}):db.rpc('redline_save_service_fast',{p_garage:garage.id,p_item:item});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check service history before retrying.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');const result=response.data;
    const hasReceipt=Object.prototype.hasOwnProperty.call(item,'receipt');if(!result?.record||result.record.id!==item.id||result.record.vehicle!==item.vehicle||result.receipt_present!==hasReceipt)throw Error('The garage did not confirm this service. Check service history before retrying.');
@@ -47,11 +47,11 @@
    root.GarageSync?.recordSave(user.id,garage.id);root.GarageSync?.success(ticket);return {...result,record,needsRefresh};
   }catch(error){root.GarageSync?.failure(ticket);throw error}finally{clearTimeout(timer)}
  }
- async function syncServiceEdit({db,user,garage,item,expected,timeoutMs=30000}){
+ async function syncServiceEdit({db,user,garage,item,expected,photo=null,timeoutMs=30000}){
   if(!user||!garage?.id)throw Error('Open your shared garage before saving.');
   const ticket=root.GarageSync?.begin(),prior=root.GarageUpdates?.revision?.();let timer,controller;
   try{
-   controller=new AbortController();let request=db.rpc('redline_edit_service_fast',{p_garage:garage.id,p_record:item,p_expected:expected});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
+   controller=new AbortController();let request=photo?db.rpc('redline_store_service_photo',{p_garage:garage.id,p_item:item,p_photo_id:photo.id,p_photo:photo.data,p_expected:expected}):db.rpc('redline_edit_service_fast',{p_garage:garage.id,p_record:item,p_expected:expected});if(typeof request.abortSignal==='function')request=request.abortSignal(controller.signal);
    const response=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('The save was not confirmed. Check service history before retrying.'))},timeoutMs)})]);
    if(response.error)throw Error(response.error.message||'Could not save to the garage.');const result=response.data,hasReceipt=Object.prototype.hasOwnProperty.call(item,'receipt');
    if(!result?.record||result.record.id!==item.id||result.record.vehicle!==item.vehicle||result.receipt_present!==hasReceipt)throw Error('The garage did not confirm the edited service. Check service history before retrying.');
