@@ -12,7 +12,7 @@
    image.onload=()=>{try{
     const w=image.naturalWidth,h=image.naturalHeight;if(!w||!h)throw Error('The photo has no image data.');
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Could not prepare the photo.');
-    for(const max of [2400,2000,1800,1600,1400]){const ratio=Math.min(1,max/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);for(const quality of [.85,.75,.65]){const data=canvas.toDataURL('image/jpeg',quality);if(data.startsWith('data:image/jpeg')&&data.length<=limit){finish(null,data);return}}}
+    for(const max of [2400,2000,1800,1600,1400,1200,1000,900]){const ratio=Math.min(1,max/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);for(const quality of [.85,.75,.65,.55]){const data=canvas.toDataURL('image/jpeg',quality);if(data.startsWith('data:image/jpeg')&&data.length<=limit){finish(null,data);return}}}
     throw Error('This photo is too detailed to save reliably. Try cropping the receipt or using a smaller photo.');
    }catch(error){finish(error)}};
    image.src=url;

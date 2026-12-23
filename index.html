@@ -1026,7 +1026,7 @@ button[data-rv-saving="1"]{position:relative!important;color:transparent!importa
 </script>
 <style>
 .service-save-status{grid-column:1/-1;font-size:14px;line-height:1.5;color:#d7dbe0}.service-save-status:empty{display:none}.service-save-status.error{color:#ffadb6}
-</style><script src="./receipt-image.js?v=1"></script><script src="./service-save.js?v=4"></script><script>
+</style><script src="./receipt-image.js?v=2"></script><script src="./service-save.js?v=4"></script><script>
 /* Only confirm a service record after its garage save succeeds. */
 const reliableServiceVehicleBase=openCar;
 openCar=id=>{reliableServiceVehicleBase(id);const formEl=document.getElementById('serviceForm'),picker=formEl?.querySelector('.maintenance-picker'),base=picker?.querySelector('.completed-services'),grid=picker?.querySelector('.maintenance-extra-grid'),custom=picker?.querySelector('.maintenance-custom input');if(!formEl||!picker||!base||!grid||!custom||formEl.dataset.reliableService)return;formEl.dataset.reliableService='1';const submit=formEl.querySelector('button.full'),status=document.createElement('div');status.className='service-save-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');if(submit)submit.before(status);else formEl.append(status);let busy=false;const setStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle('error',error)};
