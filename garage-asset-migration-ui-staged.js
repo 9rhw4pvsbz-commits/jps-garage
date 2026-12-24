@@ -1,0 +1,11 @@
+/* Staged migration control; not loaded by the live app. */
+(()=>{
+ const panel=document.querySelector('.settings-panel');if(!panel)return;const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Optimize garage storage';panel.append(button);let busy=false;
+ const update=()=>{button.hidden=!user||!activeGarage||activeGarage.owner_id!==user.id||!!activeGarage.rv_asset_format};document.getElementById('menuButton')?.addEventListener('click',update);new MutationObserver(update).observe(app,{childList:true});update();
+ button.onclick=async()=>{if(busy)return;if(!user||!activeGarage||activeGarage.owner_id!==user.id){alert('Open a garage you own first.');return}if(GarageSync.isSaving()){alert('Wait for the current save to finish.');return}busy=true;button.disabled=true;const account=user,garage=activeGarage,ticket=GarageSync.begin(),overlay=document.createElement('div'),card=document.createElement('section'),heading=document.createElement('h2'),message=document.createElement('p');overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:#000e;display:grid;place-items:center;padding:20px';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');card.className='card';heading.textContent='Optimizing garage storage';message.textContent='Preparing…';card.append(heading,message);overlay.append(card);document.body.append(overlay);
+  const current=()=>user?.id===account.id&&activeGarage?.id===garage.id;
+  try{const result=await GarageAssetLoader.migrate({db,garage,userId:account.id,isCurrent:current,onProgress:text=>message.textContent=text});if(!current())throw Error('Storage was updated in the original garage. Reopen it to continue.');activeGarage=result.row;D=result.row.data;cacheConfirmedGarage(D,account,activeGarage);GarageSync.recordSave(account.id,garage.id);GarageSync.success(ticket);closeMenu();render();alert('Garage storage optimized. Your records and photos are still there. Other devices should close and reopen the app.')}
+  catch(error){GarageSync.failure(ticket);alert(error?.message||'Storage was not confirmed. Reopen the garage before retrying.')}
+  finally{overlay.remove();busy=false;button.disabled=false;update()}
+ };
+})();
