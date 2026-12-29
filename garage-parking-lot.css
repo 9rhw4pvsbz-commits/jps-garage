@@ -29,3 +29,5 @@
  #app .garage-home .parking-garage .parking-lot .vehicle-title{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){#app .garage-home .parking-lot .vehicle{transition:none}}
+#app .garage-home .parking-garage{min-width:0;max-width:100%}
+#app .garage-home .parking-garage .parking-lot{min-width:0;max-width:100%;width:100%}
