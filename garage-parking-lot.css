@@ -1,0 +1,21 @@
+/* A swipeable row of full-size vehicle cards. */
+#app .garage-home .parking-garage .parking-lot{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#aa3040 #202126;scroll-padding:0;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
+#app .garage-home .parking-garage .parking-lot .vehicle{display:flex;flex-direction:column;flex:0 0 min(360px,78%);min-width:0;min-height:0;scroll-snap-align:start;border:1px solid #ffffff42;border-radius:16px;background:linear-gradient(145deg,rgba(39,40,43,.96),rgba(12,13,15,.96))}
+#app .garage-home .parking-garage .parking-lot .vehicle:hover,#app .garage-home .parking-garage .parking-lot .vehicle:focus-visible{border-color:#f04a59}
+#app .garage-home .parking-garage .parking-lot .vehicle img,#app .garage-home .parking-garage .parking-lot .photo-placeholder{height:210px;min-height:210px;max-height:210px;padding:8px;object-fit:contain;background:rgba(12,13,15,.45)}
+#app .garage-home .parking-garage .parking-lot .vehicle-body{align-items:stretch;justify-content:flex-start;flex:1;padding:16px;text-align:left}
+#app .garage-home .parking-garage .parking-lot .vehicle-body:after{display:none}
+#app .garage-home .parking-garage .parking-lot .vehicle-title{font-size:20px}
+#app .garage-home .parking-garage .parking-open{min-height:44px;margin-top:14px;background:linear-gradient(#d92a3d,#a41727);border:1px solid #ef4b5b;border-radius:9px;color:white;font-weight:800}
+#app .garage-home .parking-garage .garage-specs-link{margin-top:10px}
+#app .garage-home .parking-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+#app .garage-home .parking-arrow{min-width:44px;min-height:44px;border:1px solid #ffffff45;border-radius:9px;background:#242428;font-size:21px;line-height:1}
+#app .garage-home .parking-arrow:disabled{opacity:.35;cursor:default}
+#app .garage-home .parking-indicator{color:#d2d2d6;font-size:13px;text-align:center}
+@media(max-width:600px){
+ #app .garage-home .parking-garage .parking-lot .vehicle{flex-basis:82%}
+ #app .garage-home .parking-garage .parking-lot .vehicle img,#app .garage-home .parking-garage .parking-lot .photo-placeholder{height:170px;min-height:170px;max-height:170px}
+ #app .garage-home .parking-garage .parking-lot .vehicle-body{padding:14px}
+ #app .garage-home .parking-garage .parking-lot .vehicle-title{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){#app .garage-home .parking-lot{scroll-behavior:auto}}
