@@ -6,7 +6,7 @@
   const home=app.querySelector('.garage-home');if(!home)return;
   const welcome=home.querySelector('.garage-welcome'),panel=home.querySelector('.garage-vehicles-panel'),actions=home.querySelector('.garage-quick-actions'),coming=home.querySelector('.garage-coming');
   if(welcome){const heading=welcome.querySelector('h2'),name=welcome.querySelector('p');welcome.querySelector('.garage-welcome-logo')?.remove();if(heading)heading.textContent='Welcome back to your garage,';if(name)name.textContent=activeGarage?.name||'Your garage'}
-  if(panel&&actions)panel.after(actions);
+  if(panel){panel.querySelectorAll('.garage-nickname').forEach(nickname=>{nickname.textContent=nickname.textContent.replace(/^\s*·\s*/, '')});if(actions)panel.after(actions)}
   const activity=document.createElement('section');activity.className='garage-home-activity';
   const heading=document.createElement('h2');heading.textContent='Recent activity';activity.append(heading);
   const records=(D.records||[]).filter(record=>record&&record.vehicle&&(D.cars||[]).some(car=>car.id===record.vehicle)).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
