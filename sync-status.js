@@ -2,9 +2,11 @@
  let box=null,text=null,timer=null,serial=0,pending=0,lastFailure=0,unconfirmed=false;
  function ensure(){if(box)return;box=document.createElement('div');box.className='garage-sync-status';box.hidden=true;box.setAttribute('role','status');box.setAttribute('aria-live','polite');text=document.createElement('span');const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='Dismiss';dismiss.setAttribute('aria-label','Dismiss sync message');dismiss.onclick=()=>{box.hidden=true;lastFailure=0;unconfirmed=false};box.append(text,dismiss);document.body.append(box)}
  function show(message,kind,auto){ensure();clearTimeout(timer);text.textContent=message;box.dataset.kind=kind;box.hidden=false;if(auto)timer=setTimeout(()=>{box.hidden=true},3500)}
- function begin(){const token={id:++serial,failureAtStart:lastFailure};pending++;show('Saving to your garage…','saving',false);return token}
- function success(token){pending=Math.max(0,pending-1);if(lastFailure){show('This change saved. An earlier save wasn’t confirmed; check the affected form or garage.','error',false);return}if(pending>0){show('Saving to your garage…','saving',false);return}show('Saved to your garage.','saved',true)}
- function failure(token){pending=Math.max(0,pending-1);lastFailure=Math.max(lastFailure,token?.id||++serial);unconfirmed=true;show('Couldn’t confirm the save. Check your connection and the affected form before closing.','error',false)}
+ function warnBeforeLeaving(event){event.preventDefault();event.returnValue='';return ''}
+ function begin(){const token={id:++serial,failureAtStart:lastFailure};if(pending++===0)root.addEventListener('beforeunload',warnBeforeLeaving);show('Saving to your garage…','saving',false);return token}
+ function finish(){pending=Math.max(0,pending-1);if(!pending)root.removeEventListener('beforeunload',warnBeforeLeaving)}
+ function success(token){finish();if(lastFailure){show('This change saved. An earlier save wasn’t confirmed; check the affected form or garage.','error',false);return}if(pending>0){show('Saving to your garage…','saving',false);return}show('Saved to your garage.','saved',true)}
+ function failure(token){finish();lastFailure=Math.max(lastFailure,token?.id||++serial);unconfirmed=true;show('Couldn’t confirm the save. Check your connection and the affected form before closing.','error',false)}
  function localSaved(){show('Saved on this device only.','saved',true)}
  function cacheWarning(){show('Saved online. This device could not keep an offline copy.','error',false)}
  function key(userId,garageId){return 'rvLastSave:'+encodeURIComponent(userId)+':'+encodeURIComponent(garageId||'personal')}
