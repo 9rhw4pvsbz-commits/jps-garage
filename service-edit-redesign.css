@@ -1,0 +1,26 @@
+/* Match the Add service layout while preserving the existing edit controls. */
+#editRecordModal.edit-service-redesign-modal>section.card{width:min(760px,100%);max-height:92dvh;overflow:auto;padding:clamp(16px,3vw,25px);border:1px solid #ffffff35;border-radius:16px;background:#141619;box-shadow:0 18px 50px #000a}
+#editRecordModal.edit-service-redesign-modal>section.card>.toolbar{align-items:flex-start;gap:14px;margin-bottom:20px}
+#editRecordModal.edit-service-redesign-modal h2{font-size:clamp(23px,3vw,29px);margin:0 0 5px}
+#editRecordModal .edit-service-vehicle{display:inline-flex;max-width:100%;margin-top:10px;padding:7px 11px;border:1px solid #e04a5b55;border-radius:8px;background:#401b23aa;color:#f4e6e8;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+#editRecordForm.edit-service-redesigned{display:grid;grid-template-columns:1fr;gap:14px}
+#editRecordForm.edit-service-redesigned .edit-service-section,#editRecordForm.edit-service-redesigned .service-work-card{min-width:0;padding:17px;border:1px solid #ffffff24;border-radius:13px;background:linear-gradient(145deg,rgba(40,40,45,.8),rgba(13,15,18,.88));box-shadow:inset 0 1px #ffffff0c}
+#editRecordForm.edit-service-redesigned h3{margin:0;color:#fff;font-size:17px;line-height:1.3}
+#editRecordForm.edit-service-redesigned .edit-service-section>p{margin:5px 0 14px;color:#c0c4cb;font-size:13px;line-height:1.45}
+#editRecordForm.edit-service-redesigned .edit-service-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#editRecordForm.edit-service-redesigned label{min-width:0;gap:7px;color:#e0e1e4;font-size:13px;font-weight:700;line-height:1.45}
+#editRecordForm.edit-service-redesigned input:not([type=checkbox]):not([type=file]),#editRecordForm.edit-service-redesigned select,#editRecordForm.edit-service-redesigned textarea{width:100%;min-height:48px;border:1px solid #ffffff38;border-radius:9px;background:#0a0c0fd9;color:#fff;font-size:16px}
+#editRecordForm.edit-service-redesigned textarea{min-height:88px}
+#editRecordForm.edit-service-redesigned input:focus,#editRecordForm.edit-service-redesigned textarea:focus,#editRecordForm.edit-service-redesigned select:focus{outline:2px solid #f06575;outline-offset:1px}
+#editRecordForm.edit-service-redesigned .completed-services{margin-top:14px}
+#editRecordForm.edit-service-redesigned .completed-checks label{min-height:48px;line-height:1.35}
+#editRecordForm.edit-service-redesigned .edit-service-extras{border:1px solid #ffffff30;border-radius:10px;background:#15171bcf;overflow:hidden}
+#editRecordForm.edit-service-redesigned .edit-service-extras>summary{min-height:52px;padding:15px 16px;font-weight:750;cursor:pointer}
+#editRecordForm.edit-service-redesigned .edit-service-extra-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:4px 16px 16px}
+#editRecordForm.edit-service-redesigned .edit-service-extra-fields>label:has(textarea),#editRecordForm.edit-service-redesigned .edit-service-extra-fields>label:has(input[type=file]),#editRecordForm.edit-service-redesigned .edit-service-extra-fields>.muted,#editRecordForm.edit-service-redesigned .service-receipt-preview{grid-column:1/-1}
+#editRecordForm.edit-service-redesigned>.toolbar{display:flex;gap:10px;justify-content:flex-end}
+#editRecordForm.edit-service-redesigned>.toolbar button{min-height:50px;padding:10px 18px;border-radius:10px}
+#editRecordForm.edit-service-redesigned>.toolbar button:not([type=button]){border:1px solid #f05b69;background:linear-gradient(#d92b3e,#aa1728);font-size:15px}
+#editRecordForm.edit-service-redesigned .edit-record-save-status:not(:empty){padding:11px 13px;border-radius:9px;background:#24272c;line-height:1.45}
+#editRecordForm.edit-service-redesigned .edit-record-save-status.error:not(:empty){background:#411c24;color:#ffadb6}
+@media(max-width:600px){#editRecordForm.edit-service-redesigned .edit-service-section,#editRecordForm.edit-service-redesigned .service-work-card{padding:15px}#editRecordForm.edit-service-redesigned .edit-service-fields,#editRecordForm.edit-service-redesigned .edit-service-extra-fields{grid-template-columns:1fr}#editRecordForm.edit-service-redesigned .edit-service-extra-fields>label,#editRecordForm.edit-service-redesigned .edit-service-extra-fields>.muted{grid-column:auto}#editRecordForm.edit-service-redesigned>.toolbar button{flex:1}}
