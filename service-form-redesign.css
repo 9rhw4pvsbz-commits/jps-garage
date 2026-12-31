@@ -1,0 +1,28 @@
+/* Service form: spacious, grouped controls for phone and laptop. */
+#app #serviceArea.service-redesign-area{padding:clamp(16px,3vw,26px)}
+#app #serviceArea.service-redesign-area>.section-title{margin-bottom:22px}
+#app #serviceArea.service-redesign-area>.section-title h2{font-size:clamp(24px,3.5vw,30px);letter-spacing:-.025em}
+#app #serviceArea .service-vehicle-caption{display:inline-flex;max-width:100%;margin-top:12px;padding:7px 11px;border:1px solid #e04a5b55;border-radius:8px;background:#401b23aa;color:#f4e6e8;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+#app #serviceForm.service-redesigned{display:grid;grid-template-columns:1fr;gap:14px}
+#app #serviceForm.service-redesigned .service-form-section,#app #serviceForm.service-redesigned .service-work-card{min-width:0;padding:17px;border:1px solid #ffffff24;border-radius:13px;background:linear-gradient(145deg,rgba(40,40,45,.8),rgba(13,15,18,.88));box-shadow:inset 0 1px #ffffff0c}
+#app #serviceForm.service-redesigned .service-form-section h3,#app #serviceForm.service-redesigned .service-work-card h3{margin:0;color:#fff;font-size:17px;line-height:1.3}
+#app #serviceForm.service-redesigned .service-form-section>p{margin:5px 0 14px;color:#c0c4cb;font-size:13px;line-height:1.45}
+#app #serviceForm.service-redesigned .maintenance-picker{background:#101216cc;border-color:#ffffff35}
+#app #serviceForm.service-redesigned .maintenance-picker>summary{min-height:52px}
+#app #serviceForm.service-redesigned .service-selection-summary{margin:9px 1px 0;color:#e1e3e7;line-height:1.45}
+#app #serviceForm.service-redesigned .service-detail-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#app #serviceForm.service-redesigned label{min-width:0;color:#e0e1e4;font-size:13px;font-weight:700}
+#app #serviceForm.service-redesigned input:not([type=checkbox]):not([type=file]),#app #serviceForm.service-redesigned select,#app #serviceForm.service-redesigned textarea{width:100%;min-height:48px;border:1px solid #ffffff38;border-radius:9px;background:#0a0c0fd9;color:#fff;font-size:16px}
+#app #serviceForm.service-redesigned textarea{min-height:88px}
+#app #serviceForm.service-redesigned input:focus,#app #serviceForm.service-redesigned textarea:focus,#app #serviceForm.service-redesigned select:focus{outline:2px solid #f06575;outline-offset:1px}
+#app #serviceForm.service-redesigned .service-interval-calc{padding:15px 17px;border-color:#d63c4d70;background:#30181dbb}
+#app #serviceForm.service-redesigned .service-interval-calc h3{font-size:16px}
+#app #serviceForm.service-redesigned .service-interval-calc p{color:#e4cfd2}
+#app #serviceForm.service-redesigned .easy-form-details{border:1px solid #ffffff30;background:#15171bcf}
+#app #serviceForm.service-redesigned .easy-form-details>summary{min-height:52px;padding:15px 16px;font-weight:750;cursor:pointer}
+#app #serviceForm.service-redesigned button.full{min-height:54px;border:1px solid #f05b69;border-radius:10px;background:linear-gradient(#d92b3e,#aa1728);font-size:16px}
+#app #serviceForm.service-redesigned .service-save-status:not(:empty){padding:11px 13px;border-radius:9px;background:#24272c;line-height:1.45}
+#app #serviceForm.service-redesigned .service-save-status.error:not(:empty){background:#411c24}
+@media(max-width:600px){#app #serviceForm.service-redesigned .service-form-section,#app #serviceForm.service-redesigned .service-work-card{padding:15px}#app #serviceForm.service-redesigned .service-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#app #serviceForm.service-redesigned .service-detail-fields label:last-child{grid-column:1/-1}#app #serviceForm.service-redesigned .maintenance-picker-content{padding:13px}}
+@media(max-width:340px){#app #serviceForm.service-redesigned .service-detail-fields{grid-template-columns:1fr}#app #serviceForm.service-redesigned .service-detail-fields label:last-child{grid-column:auto}}
+#app #serviceForm.service-redesigned .simple-service-help{display:none}
