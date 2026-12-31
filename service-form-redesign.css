@@ -26,3 +26,4 @@
 @media(max-width:600px){#app #serviceForm.service-redesigned .service-form-section,#app #serviceForm.service-redesigned .service-work-card{padding:15px}#app #serviceForm.service-redesigned .service-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#app #serviceForm.service-redesigned .service-detail-fields label:last-child{grid-column:1/-1}#app #serviceForm.service-redesigned .maintenance-picker-content{padding:13px}}
 @media(max-width:340px){#app #serviceForm.service-redesigned .service-detail-fields{grid-template-columns:1fr}#app #serviceForm.service-redesigned .service-detail-fields label:last-child{grid-column:auto}}
 #app #serviceForm.service-redesigned .simple-service-help{display:none}
+@media(max-width:420px){#app #serviceForm.service-redesigned .service-detail-fields{grid-template-columns:1fr}#app #serviceForm.service-redesigned .service-detail-fields label:last-child{grid-column:auto}}
